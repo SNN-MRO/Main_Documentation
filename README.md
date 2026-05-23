@@ -1,2 +1,39 @@
-# Docs
-All documentation
+# DOCUMENTATION
+## ROS 2 - HUMBLE (UBUNTU 22)
+- installation: https://docs.ros.org/en/humble/Installation.html
+
+## ROS2 - RAISA PACKAGE
+- we can find the packages that we use in raisa_bringup package. There's launch file (```raisa.launch.py```) that contains all packages that we'll build & launch
+<img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/e3a32bfc-9ad9-4c5a-8e08-14eaf489ffc5" />
+<img width="300" height="170" alt="image" src="https://github.com/user-attachments/assets/1f071bb1-a1be-464b-b1b5-9ff9f7fccbdd" />     
+those are the packages that we'll use for controlling raisa.
+     
+-  ```io_stm32``` package = communication package from ROS to STM (using UDP)   
+-  ```ds4_driver_node ``` package = joystick package to control (output: vx, vy, w)   
+- STM32 runs kinematics from this function
+
+```c
+void RodaForwardKine(int16_t Vx, int16_t Vy, int16_t Vz)
+{
+
+  Roda[0].MotorSP_Speed = (int32_t)((cosf(45*0.01745) * Vx) + sinf(45*0.01745) * Vy + Vz);
+  Roda[1].MotorSP_Speed = (int32_t)((cosf(135*0.01745) * Vx) + sinf(135*0.01745) * Vy + Vz);
+  Roda[2].MotorSP_Speed = (int32_t)((cosf(225*0.01745) * Vx) + sinf(225*0.01745) * Vy + Vz);
+  Roda[3].MotorSP_Speed = (int32_t)((cosf(315*0.01745) * Vx) + sinf(315*0.01745) * Vy + Vz);
+
+    vel[1] = (float)Roda[1].MotorSP_Speed * 0.008666667;
+    vel[2] = (float)Roda[2].MotorSP_Speed * 0.008666667;
+    vel[3] = (float)Roda[3].MotorSP_Speed * 0.008666667;
+    vel[0] = (float)Roda[0].MotorSP_Speed * 0.008666667;
+
+    ZL8051_VelSP[0] = vel[3] * 60.0;
+    ZL8051_VelSP[1] = vel[2] * 60.0;
+    ZL8051_VelSP[2] = vel[0] * 60.0;
+    ZL8051_VelSP[3] = vel[1] * 60.0;
+}
+```
+
+- then
+
+
+ 
