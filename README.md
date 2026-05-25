@@ -3,7 +3,7 @@
 - installation: https://docs.ros.org/en/humble/Installation.html
 
 ## ROS2 - RAISA PACKAGE
-- we can find the packages that we use in raisa_bringup package. There's launch file (```raisa.launch.py```) that contains all packages that we'll build & launch
+- we can find the packages that we use in ```raisa_bringup``` package. There's launch file (```raisa.launch.py```) that contains all packages that we'll build & launch
 <img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/e3a32bfc-9ad9-4c5a-8e08-14eaf489ffc5" />
 <img width="300" height="170" alt="image" src="https://github.com/user-attachments/assets/1f071bb1-a1be-464b-b1b5-9ff9f7fccbdd" />     
 those are the packages that we'll use for controlling raisa.
@@ -33,7 +33,14 @@ void RodaForwardKine(int16_t Vx, int16_t Vy, int16_t Vz)
 }
 ```
 
-- then
+- then those values are sent to ZL8051 driver for every wheels' speed
 
+## GSL PACKAGE - 1
+- first node that should be running is ```serial_node``` which bridge the communication between STM32 and ROS2 using USB CDC with 100Hz frequency   
+- ```serial_node``` publishes topic called ```sensor/olfaction``` which further used in other packages (the messages inside this topic can be seen in ```snn_messages``` package)    
+- the main package of GSL is ```snn_process```  which process the input data from serial_node (in mV) to produce spikes   
+- ```snn_process``` subscribes to ```/sensor/olfaction``` node and publishes ```sensor/distance```      
+- all process to generate spikes, indicator, and distance are in ```distance_snn``` node   
+- the ```distance_snn``` node uses 
 
  
