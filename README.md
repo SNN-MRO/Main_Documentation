@@ -32,7 +32,7 @@ void RodaForwardKine(int16_t Vx, int16_t Vy, int16_t Vz)
     ZL8051_VelSP[3] = vel[1] * 60.0;
 }
 ```
-
+those are the common 4 wheels omni kinematics starting from 0 degree on top right wheel then counter clockwise until 315 degree    
 - then those values are sent to ZL8051 driver for every wheels' speed
 
 ## GSL PACKAGE - 1
@@ -41,7 +41,7 @@ void RodaForwardKine(int16_t Vx, int16_t Vy, int16_t Vz)
 - the main package of GSL is ```snn_process```  which process the input data from serial_node (in mV) to produce spikes   
 - ```snn_process``` subscribes to ```/sensor/olfaction``` node and publishes ```sensor/distance```      
 - all process to generate spikes, indicator, and distance are in ```distance_snn``` node   
-- the ```distance_snn``` node uses 
+- the ```distance_snn``` node uses ```sensor/olfaction``` data to be processed into distance value   
 
 ## Program for GSL Robot
 https://github.com/SNN-MRO/GSL-ROS2 
