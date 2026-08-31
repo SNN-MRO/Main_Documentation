@@ -53,6 +53,19 @@ https://github.com/SNN-MRO/GSL-ROS2
 - if the `ADS1115` path has issues, the system falls back to reading straight off the internal `ADC1`
 - `TIM6` @ 4000 Hz (250 µs) → runs `ADS1115_ProcessAll()`, state machine for scheduling + watchdog on all three ADS1115 in parallel (round-robin per channel, no ALERT/RDY pin used)
 - `TIM7` @ 100 Hz → runs `send_tgs()`, sends packed sensor data over USB CDC to PC/ROS
+
+```c
+void send_tgs(void)
+{
+	uint16_t sensor_mv[12];
+	for (uint8_t ch = 0; ch < 4; ch++) sensor_mv[ch]   = ADS1115_GetAverage_mV(&hads1115, ch);
+	for (uint8_t ch = 0; ch < 4; ch++) sensor_mv[4+ch] = ADS1115_GetAverage_mV(&hads2,    ch);
+	for (uint8_t ch = 0; ch < 4; ch++) sensor_mv[8+ch] = ADS1115_GetAverage_mV(&hads3,    ch);
+	...
+	CDC_Transmit_FS(stm_to_pc, sizeof(stm_to_pc));
+}
+```
+
 - USB CDC packet layout (`stm_to_pc[64]`): bytes 3-18 = 8 selected TGS channels (from the 16-channel `ADC1`), bytes 19+ = 12 `ADS1115` channels (in mV), 2 bytes per channel
 - GPIO `PE7/PE8/PE9` were originally wired for EXTI (ADS1115 ALERT/RDY) but are no longer used — acquisition timing is fully handled by the `TIM6` state machine
 - I2C1/I2C2/I2C3 run at 400 kHz (fast mode), each with DMA RX/TX for non-blocking communication with each `ADS1115`
