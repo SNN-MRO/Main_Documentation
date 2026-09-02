@@ -15,3 +15,6 @@ ros2 launch raisa_urdf_description gazebo.launch.py
 ```
 <img width="640" height="420" alt="image" src="https://github.com/user-attachments/assets/4bb18248-5735-4f3c-ae55-046290a341af" />
 
+### Part 3. Model in CoppeliaSim
+<img width="640" height="430" alt="image" src="https://github.com/user-attachments/assets/9b6c407a-ca8f-4f5e-836d-2681c3e3aab3" />
+
