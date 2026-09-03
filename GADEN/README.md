@@ -1,7 +1,7 @@
 # GADEN
 
 ## HOW TO USE
-
+Original GADEN workspace (but already modified for some stuff to work):     https://drive.google.com/file/d/1TPXcVk0j9vAChbah9DgnmBaZulpzGvSu/view?usp=sharing   
 ## RAISA x GADEN
 ### Part 1. Getting the urdf model in rviz & gazebo   
 ❗for first time checking the urdf, use this tutorial and files     
